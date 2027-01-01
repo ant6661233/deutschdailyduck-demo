@@ -46,8 +46,12 @@ html{scroll-padding-top:14px}
  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:240px
 }
 .dd-hero::before{
- content:"";position:absolute;pointer-events:none;inset:10px 43% 10px 15%;z-index:-1;
- background:url("duck-footprints.png") right center / auto 100% no-repeat;opacity:.16
+ content:"";position:absolute;pointer-events:none;left:34%;top:50%;z-index:-1;
+ width:min(35%,270px);aspect-ratio:1400/1123;
+ background:url("duck-footprints.png") center / contain no-repeat;opacity:.16;
+ transform:translateY(-50%) scaleX(-1);
+ /* Hide the already cropped sixth print in the source image before mirroring. */
+ clip-path:polygon(0 0,100% 0,100% 67%,78% 67%,78% 100%,0 100%)
 }
 .dd-cover-wash{position:absolute;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
 .dd-cover{
@@ -170,7 +174,7 @@ html{scroll-padding-top:14px}
  .shell .top .brand img.duck-mark{width:34px!important;height:32px!important}
  .dd-copy{width:60%;padding:19px 0 19px 16px}
  .dd-copy h1{font-size:21px;overflow-wrap:anywhere}
- .dd-hero::before{inset-inline:10% 27%;opacity:.13}
+ .dd-hero::before{left:31%;width:min(45%,175px);opacity:.13}
  .dd-cover{
   width:70%;height:auto;top:auto;bottom:0;
   mask-image:linear-gradient(transparent,#0001 7%,#0004 14%,#0009 22%,#000e 31%,#000 38%)
