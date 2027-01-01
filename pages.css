@@ -111,8 +111,23 @@ select.input{height:44px}
 #sectionPage .sources-intro{min-height:210px;padding:25px 27px;align-items:flex-end;border:1px solid #795360;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#21100ecc 0%,#21100e9a 32%,#21100e42 62%,#21100e10 100%),url("sources-ducks-enhanced.png") left 48% / max(125%, 480px) auto no-repeat}
 #sectionPage .rules-intro{min-height:210px;padding:25px 27px;margin-bottom:16px;align-items:flex-end;border:1px solid #795360;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#21100ecc 0%,#21100e9a 32%,#21100e42 62%,#21100e10 100%),url("rules-banner-second.png") right center / auto 115% no-repeat;background-color:#2a2a2b}
 #sectionPage .rules-intro{position:relative;isolation:isolate}
-#sectionPage .rules-intro::before{content:"";position:absolute;left:20px;bottom:0;width:340px;height:100%;background:url("duck-footprints.png") left center / auto 270px no-repeat;opacity:.22;pointer-events:none;z-index:-1}
+#sectionPage .rules-trail{
+ position:absolute;inset:55px 35% 20px 4%;z-index:-1;pointer-events:none;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;opacity:.22
+}
+#sectionPage .rules-trail span{
+ width:clamp(29px,5.5vw,66px);aspect-ratio:1;flex:none;
+ /* Sample the first complete print from the shared 1400 × 1123 artwork. */
+ background:url("duck-footprints.png") 5.13% 2.81% / 518.52% 415.93% no-repeat;
+ transform:translateY(12px) scaleX(-1) rotate(-18deg)
+}
+#sectionPage .rules-trail span:nth-child(even){transform:translateY(-13px) scaleX(-1) rotate(-9deg)}
 @media(max-width:700px){#sectionPage .rules-intro{min-height:200px;padding:20px}}
+@media(max-width:620px){
+ #sectionPage .rules-trail{inset:96px 46% 20px 6%;gap:5px}
+ #sectionPage .rules-trail span{width:clamp(20px,6.4vw,36px);transform:translateY(7px) scaleX(-1) rotate(-18deg)}
+ #sectionPage .rules-trail span:nth-child(even){transform:translateY(-7px) scaleX(-1) rotate(-9deg)}
+}
 @media(max-width:700px){#sectionPage .sources-intro{min-height:200px;padding:20px;background-size:auto,max(125%, 445px) auto}}
 
 /* The gradient and footprints belong to the pet card and span all satiety states. */

@@ -60,7 +60,8 @@ function openRules(){
   }
  }
  for(const [name,ru,rule] of Object.values(DD_CONNECTORS.rules))entries.push(['Все',name+' · '+ru,rule]);
- show('СПРАВОЧНИК','<div class="page-intro rules-intro"><div><h2>Правила немецкого</h2></div></div><input class="input" type="search" placeholder="Например, Dativ или obwohl" aria-label="Поиск по правилам" id="ruleSearch"><select class="input" id="ruleLevel" aria-label="Уровень"><option value="">Все уровни</option><option>A2</option><option>B1</option><option>B2</option></select><p><button class="outline" id="bookOpen">Грамматика Ильи Франка · открыть книгу</button></p><div id="rulesResults"></div>');
+ const trail='<div class="rules-trail" aria-hidden="true">'+'<span></span>'.repeat(5)+'</div>';
+ show('СПРАВОЧНИК','<div class="page-intro rules-intro">'+trail+'<div><h2>Правила немецкого</h2></div></div><input class="input" type="search" placeholder="Например, Dativ или obwohl" aria-label="Поиск по правилам" id="ruleSearch"><select class="input" id="ruleLevel" aria-label="Уровень"><option value="">Все уровни</option><option>A2</option><option>B1</option><option>B2</option></select><p><button class="outline" id="bookOpen">Грамматика Ильи Франка · открыть книгу</button></p><div id="rulesResults"></div>');
  document.getElementById('bookOpen').onclick=()=>bookButton.click();
  const input=document.getElementById('ruleSearch'),level=document.getElementById('ruleLevel');
  function search(){
