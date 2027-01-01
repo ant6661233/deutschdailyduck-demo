@@ -223,7 +223,7 @@ function paintPet(p=petRead()){
  const percent=Math.ceil(f*100);
  const state=percent>=50?'full':percent>=20?'middle':'hungry';
  const states={
-  full:{src:'duck-state-full-v2.png',color:'#8571c8',label:'Сыта',alt:'Сытая уточка'},
+  full:{src:'duck-state-full-v2.png',color:'#907de1',label:'Сыта',alt:'Сытая уточка'},
   middle:{src:'duck-state-middle-v2.png',color:'#839066',label:'Проголодалась',alt:'Проголодавшаяся уточка'},
   hungry:{src:'duck-state-hungry-v2.png',color:'#c6b868',label:'Очень голодна',alt:'Голодная уточка'}
  };
@@ -233,7 +233,8 @@ function paintPet(p=petRead()){
    pet.classList.toggle('smooth-hungry',state==='hungry');
  }
  if(art){art.src=choice.src;art.alt=choice.alt;art.classList.toggle('hungry-art',state==='hungry')}
- pet.style.backgroundImage='linear-gradient(to right,'+choice.color+' 0%, '+choice.color+' 15%, #21100e 65%)';
+ pet.dataset.satiety=state;
+ pet.style.setProperty('--pet-scene-color',choice.color);
  q('satiety').value=f;q('petCaption').textContent=choice.label+' · '+percent+'%';
  q('points').textContent=p.points;q('portions').textContent=p.food;
  q('feed').setAttribute('data-unavailable',String(!p.food||hours>=71));q('buy').setAttribute('data-unavailable',String(p.points<5));
