@@ -36,7 +36,7 @@ button,input,select{color:var(--ink)}
 <link rel="stylesheet" href="goethe-practice.css">
 <link rel="stylesheet" href="b1-path.css">
 <link rel="stylesheet" href="connectors.css">
-<link rel="stylesheet" href="learning-tools.css"><link rel="stylesheet" href="pages.css?v=72"><link rel="stylesheet" href="journey.css?v=75"></head>
+<link rel="stylesheet" href="learning-tools.css"><link rel="stylesheet" href="pages.css?v=72"><link rel="stylesheet" href="journey.css?v=77"></head>
 <body><div class="shell"><header class="top"><div class="brand"><a class="brand-home" href="#home" aria-label="DeutschDailyDuck — на главную">deutsch<i>daily</i><b>duck</b></a><img class="duck-mark" src="duck-logo.png" alt="Уточка в розовой шляпе"></div></header>
 <audio id="duckVoice" src="duck-quack.mp3" preload="auto" hidden></audio>
 <div class="layout"><main><div class="welcome"><div><div class="eyebrow">ТВОЙ ПЛАН НА СЕГОДНЯ</div><h1 id="greeting">Guten Tag! 👋</h1></div><div style="display:flex;gap:8px;align-items:center"><select id="levelSelect" class="datepill" onchange="setLevel(this.value)" aria-label="Выбрать уровень"><option value="A2–B1">A2–B1</option><option value="B2">B2</option></select><div class="datepill" id="dateLabel"></div></div></div>
@@ -670,6 +670,11 @@ document.querySelector('.layout main').insertAdjacentHTML('beforeend','<div clas
   </g>
 </svg>
 <svg class="fullScene" viewBox="0 0 2032 1080" role="img" aria-label="Сытая уточка" xmlns="http://www.w3.org/2000/svg">
+  <use href="#fullDuckArtwork"/>
+</svg>
+</template>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- The last stack of banknotes ends at x=1132. Start the fade beyond it. -->
     <linearGradient id="fullBackdropFade" gradientUnits="userSpaceOnUse" x1="1140" x2="2032" y1="0" y2="0">
@@ -691,16 +696,15 @@ document.querySelector('.layout main').insertAdjacentHTML('beforeend','<div clas
       <rect width="2032" height="1080" fill="url(#fullBackdropFade)"/>
     </mask>
     <image id="fullSource" href="duck-state-full-v2.png" width="1472" height="1080"/>
-  </defs>
-  <g mask="url(#fullBackdrop)">
-    <svg x="1469" y="0" width="563" height="1080" viewBox="1468 0 3 1080" preserveAspectRatio="none" overflow="hidden">
+    <g id="fullDuckArtwork" mask="url(#fullBackdrop)">
+      <svg x="1469" y="0" width="563" height="1080" viewBox="1468 0 3 1080" preserveAspectRatio="none" overflow="hidden">
+        <use href="#fullSource"/>
+      </svg>
       <use href="#fullSource"/>
-    </svg>
-    <use href="#fullSource"/>
-  </g>
+    </g>
+  </defs>
 </svg>
 
-</template>
 <script src="daily.js?v=76"></script>
 <script src="book-data.js"></script>
 <script src="book-reader.js"></script>
@@ -718,7 +722,7 @@ document.querySelector('.layout main').insertAdjacentHTML('beforeend','<div clas
 <script src="skills.js?v=76"></script>
 <script src="lexicon.js?v=73"></script>
 <script src="alltag.js?v=76"></script>
-<script src="journey.js?v=73"></script>
+<script src="journey.js?v=77"></script>
 </body></html>
 
 

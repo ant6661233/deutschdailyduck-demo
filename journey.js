@@ -38,12 +38,8 @@
   const title=row.i===0&&l==='A2'?'Заказ и оплата в кафе':row.u.topic===row.u.title?row.u.rule.split('. ')[0]:row.u.topic;
   const modes=[['bolt','5 минут','Блиц','5 заданий'],['talk','15 минут','Практика','15 заданий'],['book','30 минут','Полный урок','Текст, речь и письмо']];
   base.innerHTML=`<div class="dd-hero">
-   <div class="dd-cover" aria-hidden="true"><svg viewBox="0 0 2032 1080">
-    <defs><image id="studyDuck" width="1472" height="1080" href="duck-state-full-v2.png"/></defs>
-    <svg x="0" y="-4096" width="2032" height="4160" viewBox="0 0 1472 3" preserveAspectRatio="none" overflow="hidden"><use href="#studyDuck"/></svg>
-    <svg x="0" y="0" width="562" height="1080" viewBox="0 0 3 1080" preserveAspectRatio="none" overflow="hidden"><use href="#studyDuck"/></svg>
-    <use x="560" href="#studyDuck"/>
-   </svg></div><div class="dd-copy">
+   <svg class="dd-cover" aria-hidden="true" viewBox="0 0 2032 1080"><use href="#fullDuckArtwork"/></svg>
+   <div class="dd-copy">
    <div class="dd-kicker">${l} &nbsp; / &nbsp; Урок ${row.i+1} из ${rows.length}</div><h1>${esc(row.name)}</h1>
    <p>${esc(title)}</p><button class="primary" id="resumeLesson">Сменить урок ${icon('arrow')}</button>
    </div></div>

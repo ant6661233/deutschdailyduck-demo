@@ -40,11 +40,20 @@ html{scroll-padding-top:14px}
 #anotherTip{border:none;background:none;padding:0;display:grid;place-items:center}
 #anotherTip img{height:39px;width:46px;object-fit:contain;transition:transform .2s}
 #anotherTip:hover img{transform:rotate(-9deg)}
-.dd-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid #68404c;background:#331b22;min-height:220px;display:grid;align-items:center}
-.dd-cover{position:absolute;inset:0 0 0 auto;width:min(56%,440px);z-index:-1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#0001 9%,#0005 18%,#000a 26%,#000e 33%,#000 38%)}
-.dd-cover>svg{position:absolute;inset:auto 0 0;width:100%;overflow:visible}
+.dd-hero{
+ position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid #68404c;
+ background:#21100e;
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:240px
+}
+.dd-hero::before{
+ content:"";position:absolute;pointer-events:none;inset:10px 43% 10px 15%;z-index:-1;
+ background:url("duck-footprints.png") right center / auto 100% no-repeat;opacity:.16
+}
+.dd-cover{
+ position:absolute;right:0;top:0;width:auto;height:100%;max-width:100%;
+ transform:scaleX(-1);z-index:-2;pointer-events:none
+}
 .dd-copy{padding:27px 30px;width:58%;min-width:0}
-.dd-hero{grid-template-columns:minmax(0,1fr);min-height:240px}
 #homePanel #pet>.sidehead>span:has(#points){white-space:nowrap;flex-shrink:0}
 .dd-kicker,.dd-lesson-note,#ddWord small{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;line-height:1.6}
 .dd-copy h1{font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.7px;margin:9px 0;color:#fff4ea;overflow-wrap:anywhere}
@@ -160,8 +169,15 @@ html{scroll-padding-top:14px}
  .shell .top .brand img.duck-mark{width:34px!important;height:32px!important}
  .dd-copy{width:60%;padding:19px 0 19px 16px}
  .dd-copy h1{font-size:21px;overflow-wrap:anywhere}
- .dd-cover{width:55%}
- .dd-hero{min-height:185px}
+ .dd-hero::before{inset-inline:10% 27%;opacity:.13}
+ .dd-cover{
+  width:70%;height:auto;top:auto;bottom:0;
+  mask-image:linear-gradient(transparent,#0001 7%,#0004 14%,#0009 22%,#000e 31%,#000 38%)
+ }
+ .dd-hero{
+  min-height:185px;
+  background:#21100e radial-gradient(ellipse 74% 79% at 100% 100%,#6e54ad 25%,#43305d 58%,transparent 100%)
+ }
  .dd-copy .primary{font-size:12px;padding:10px;gap:8px;max-width:100%}
  .dd-copy .primary svg{flex:none;width:16px}
  #sectionPage .error-intro{background-image:linear-gradient(0deg,#21100efa,#21100e99 65%,#21100e10),url("error-ducks-banner.png");min-height:235px}
