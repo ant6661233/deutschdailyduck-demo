@@ -150,18 +150,17 @@ window.DuckLab=(()=>{
     ${item.audio?'<button class="outline" id="hearRound">▶ Послушать</button><details class="dd-transcript"><summary>Показать текст</summary><p class="de" lang="de">'+esc(item.audio)+'</p></details>':''}
     <form id="roundForm">${choices?shuffled(opts).map(([v,i])=>`<button class="outline pick" type="button" data-i="${i}">${esc(v)}</button>`).join(''):'<input class="input" aria-label="Ответ" required placeholder="Напиши по-немецки" autocomplete="off"><button class="primary">Проверить</button>'}</form>
     <div id="roundResult" role="status"></div>
-    <button class="primary" id="roundNext" hidden>${ix+1===queue.length?'Итоги':'Дальше'} →</button>
     <button class="dd-link" id="earlyExit">Закончить сейчас</button></section>`);
    const form=$('roundForm'),out=$('roundResult');
    if(item.audio)$('hearRound').onclick=()=>say(item.audio);
    $('earlyExit').onclick=returnTo;
    function check(v,b){
-    if(!v.trim()||!$('roundNext').hidden)return;
+    if(!v.trim()||!form.isConnected)return;
     const ok=choices?v===item.right:strictDe(v)===strictDe(item.right);
     attempt(item.k,ok);
-    if(b){b.classList.add(ok?'good':'bad');b.disabled=true}
     const saved=getErrors().find(e=>!e.done&&errorLevel(e)===level&&(e.id===item.original||(e.task===item.task&&e.right===item.right)));
     if(!ok){
+     if(b){b.classList.add('bad');b.disabled=true}
      if(!fail)trouble.push(item);fail=true;
      if(!saved)logError({task:item.task,wrong:v,right:item.right,topic:item.topic||unitFor(level).title,type:errorKinds[item.k][0],options:opts,audio:item.audio||'',skill:item.k,context:item.context||''});
      out.innerHTML=`<p class="dd-hint">${esc(item.hint||errorKinds[item.k][1])}</p><details><summary>Посмотреть ответ</summary><p class="de">${esc(item.right)}</p></details>`;
@@ -171,13 +170,15 @@ window.DuckLab=(()=>{
     if(saved){
      const rows=getErrors(),e=rows.find(x=>x.id===saved.id);e.done=true;saveErrors(rows);award('review:'+e.id)
     }else award('practice:'+item.id);
-    for(const n of form.elements)n.disabled=true;
-    out.innerHTML='<p class="dd-green">Верно · '+esc(item.right)+'</p>';
-    $('roundNext').hidden=false;$('roundNext').focus();
+    window.speechSynthesis?.cancel();
+    ix++;
+    draw();
+    const heading=document.querySelector('.dd-round h2,.dd-end h2');
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
    }
    for(const b of form.querySelectorAll('button[data-i]'))b.onclick=()=>check(opts[b.dataset.i],b);
    form.onsubmit=e=>{e.preventDefault();if(!choices)check(form.querySelector('input').value)};
-   $('roundNext').onclick=()=>{ix++;draw()};
   }
   draw()
  }
