@@ -79,7 +79,7 @@ function begin(i,ai=false){
   window.scrollTo(0,0);
   const form=$('sayForm'),input=$('sayText'),lines=$('turns'),hint=$('lineHint');
   const current=()=>token===run&&form.isConnected;
-  $('toScenes').onclick=()=>{micSession?.cancel();window.speechSynthesis?.cancel();list()};
+  $('toScenes').onclick=()=>{micSession?.cancel();stopSpeech();list()};
   for(const b of document.querySelectorAll('[data-phrase]'))b.onclick=()=>say(b.dataset.phrase);
   $('swap').onclick=()=>{
    if(ai){begin(i);return}
@@ -92,13 +92,17 @@ function begin(i,ai=false){
    messages.push({role:who,content:text});
    const line=document.createElement('div');line.className='dd-bubble '+who;
    line.innerHTML=who==='assistant'?`<button class="dd-link" aria-label="Послушать">▶</button><span class="dd-sentence">${esc(text)}</span>`:esc(text);
-   if(who==='assistant')line.firstChild.onclick=()=>say(text);
+   if(who==='assistant'){
+    const listen=line.firstElementChild;
+    listen.onclick=()=>say(text,.88,1,listen);
+   }
    lines.append(line)
   }
   function prompt(){
    const [q,h,ex]=turns[pos];message('assistant',q);
    hint.innerHTML=`<p>${pos+1} / 3 · ${h}</p><details><summary>Подсказка</summary><p class="dd-sentence">${ex}</p><button class="dd-link" id="playHint">▶ Послушать</button></details>`;
-   $('playHint').onclick=()=>say(ex)
+   const listen=$('playHint');
+   listen.onclick=()=>say(ex,.88,1,listen);
   }
   function finish(success){
    micSession?.cancel();form.hidden=true;hint.hidden=true;
@@ -115,7 +119,7 @@ function begin(i,ai=false){
   input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}};
   form.onsubmit=async e=>{
    e.preventDefault();const text=input.value.trim();if(!text||busy||form.hidden)return;
-   micSession?.cancel();window.speechSynthesis?.cancel();
+   micSession?.cancel();stopSpeech();
    const notice=$('voiceInfo');notice.textContent='';
    if(!ai){
     const [,h,ex,cues]=turns[pos];

@@ -88,6 +88,7 @@ function showErrorPage({demo=false,gate=false,list=null}={}){
   stats();
   const shown=rows().filter(e=>(!level.value||errorLevel(e)===level.value)&&(!category.value||classifyError(e)===category.value)&&
    (status.value==='all'||(status.value==='done')===!!e.done));
+  if(speechPlayback?.button&&host.contains(speechPlayback.button))stopSpeech();
   host.replaceChildren();
   if(!shown.length){
    host.innerHTML='<div class="page-empty"><h3>'+ (rows().length?'По этим фильтрам записей нет':'Журнал пока пуст')+'</h3><p>'+
@@ -106,7 +107,10 @@ function showErrorPage({demo=false,gate=false,list=null}={}){
    (info.example?'<p class="rule-example" lang="de">'+s(info.example)+'</p>':'')+
    (info.lessonRule?'<details><summary>Правило из урока</summary><p>'+s(info.lessonRule)+'</p></details>':'')+'</aside>';
    host.append(node);
-   if(e.audio)node.querySelector('.retry-hear').onclick=()=>say(e.audio);
+   if(e.audio){
+    const listen=node.querySelector('.retry-hear');
+    listen.onclick=()=>say(e.audio,.88,1,listen);
+   }
    node.querySelector('.retry-start').onclick=()=>{
     const retry=node.querySelector('.error-retry');
     retry.hidden=false;node.querySelector('.old-answer').open=false;

@@ -43,10 +43,7 @@
     draft.value=p.drafts[k] || '';
     draft.oninput=()=>{const state=read();state.drafts[k]=draft.value;save(state);};
     const listen=document.getElementById('b1Listen');
-    if(listen)listen.onclick=()=>{
-      if(!('speechSynthesis' in window)){toast('Озвучивание недоступно');return;}
-      say(lesson.text);
-    };
+    if(listen)listen.onclick=()=>say(lesson.text,.88,1,listen);
     document.getElementById('b1Back').onclick=()=>{closeModal();renderB2Course();};
     document.getElementById('b1Done').onclick=()=>{
       const status=document.getElementById('b1Status');

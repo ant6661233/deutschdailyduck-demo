@@ -68,16 +68,83 @@ function voiceList(){
  return (window.speechSynthesis?.getVoices()||[]).filter(v=>/^de[-_]|^de$/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));
 }
 function audioPrefs(){return JSON.parse(localStorage.getItem('ddSpeech32')||'{"name":"","rate":1}')}
-function say(text,rate=.88,pitch=1){
- document.getElementById('myAudio')?.pause();const synth=window.speechSynthesis;
+let speechPlayback=null;
+function setSpeechLabel(playback,label,accessibleLabel=label){
+ if(!playback.button)return;
+ playback.button.textContent=label;
+ if(playback.labelAttr!==null)playback.button.setAttribute('aria-label',accessibleLabel);
+}
+function clearSpeechPlayback(){
+ const playback=speechPlayback;
+ speechPlayback=null;
+ if(playback)setSpeechLabel(playback,playback.label,playback.labelAttr);
+}
+function stopSpeech(){
+ clearSpeechPlayback();
+ const synth=window.speechSynthesis;
+ if(!synth)return;
+ synth.cancel();
+ if(synth.paused)synth.resume();
+}
+function speakFromPosition(playback){
+ const synth=window.speechSynthesis,start=playback.position;
+ const utterance=new SpeechSynthesisUtterance(playback.text.slice(start));
+ const voices=voiceList(),pref=audioPrefs();
+ const voice=voices.find(v=>v.name===pref.name)||voices[0];
+ utterance.lang=voice?.lang||'de-DE';
+ if(voice)utterance.voice=voice;
+ utterance.rate=Math.max(.5,Math.min(1.3,playback.rate*pref.rate));
+ utterance.pitch=playback.pitch;
+ playback.utterance=utterance;
+ const isCurrent=()=>speechPlayback===playback&&playback.utterance===utterance;
+ utterance.onboundary=event=>{
+  if(isCurrent()&&event.charIndex>=0&&start+event.charIndex<playback.text.length){
+   playback.position=start+event.charIndex;
+  }
+ };
+ function finish(error){
+  if(!isCurrent())return;
+  playback.utterance=null;
+  if(playback.paused)return;
+  clearSpeechPlayback();
+  if(error&&!['interrupted','canceled'].includes(error))toast('Проверь немецкий голос в настройках озвучки');
+ }
+ utterance.onend=()=>finish();
+ utterance.onerror=event=>finish(event.error);
+ setSpeechLabel(playback,'⏸ Пауза','Поставить на паузу');
+ synth.speak(utterance);
+}
+function say(text,rate=.88,pitch=1,button=null){
+ const synth=window.speechSynthesis;
  if(!synth||!window.SpeechSynthesisUtterance){toast('Озвучивание недоступно в этом браузере');return}
- micSession?.cancel();stopRecording();synth.cancel();
- const voices=voiceList(),pref=audioPrefs(),u=new SpeechSynthesisUtterance(text);
- const v=voices.find(v=>v.name===pref.name)||voices[0];
- u.lang=v?.lang||'de-DE';if(v)u.voice=v;
- u.rate=Math.max(.5,Math.min(1.3,rate*pref.rate));u.pitch=pitch;
- u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('Проверь немецкий голос в настройках озвучки')};
- synth.speak(u);
+ const current=speechPlayback;
+ if(button&&current?.button===button){
+  current.paused=!current.paused;
+  if(current.paused){
+   setSpeechLabel(current,'▶ Продолжить','Продолжить озвучивание');
+   // Android can end the utterance on pause. Keep the last reported boundary for resuming.
+   if(/Android/i.test(navigator.userAgent)){
+    current.utterance=null;
+    synth.cancel();
+   }else synth.pause();
+  }else if(current.utterance&&(synth.speaking||synth.pending)){
+   setSpeechLabel(current,'⏸ Пауза','Поставить на паузу');
+   synth.resume();
+  }else{
+   if(synth.paused)synth.resume();
+   speakFromPosition(current);
+  }
+  return;
+ }
+ document.getElementById('myAudio')?.pause();
+ micSession?.cancel();
+ stopRecording();
+ stopSpeech();
+ speechPlayback={
+  button,label:button?.textContent,labelAttr:button?.getAttribute('aria-label'),
+  text,rate,pitch,position:0,paused:false,utterance:null
+ };
+ speakFromPosition(speechPlayback);
 }
 function listVoices(){
  const sel=document.getElementById('voiceSelect');if(!sel)return;
@@ -95,7 +162,8 @@ function soundSettings(){
  const save=()=>{document.getElementById('tempo').textContent=Math.round(+speed.value*100)+'%';localStorage.setItem('ddSpeech32',JSON.stringify({name:sel.value,rate:+speed.value}))};
  document.getElementById('tempo').textContent=Math.round(+speed.value*100)+'%';
  sel.onchange=speed.oninput=save;
- document.getElementById('listenTest').onclick=()=>say('Guten Morgen! Ich möchte gern einen Kaffee und ein Stück Kuchen.');
+ const sample=document.getElementById('listenTest');
+ sample.onclick=()=>say('Guten Morgen! Ich möchte gern einen Kaffee und ein Stück Kuchen.',.88,1,sample);
 }
 let recording=null,playback='';
 function stopRecording(dispose=false){
@@ -107,7 +175,7 @@ function stopRecording(dispose=false){
 }
 async function recordMe(){
  if(recording){stopRecording();return}
- micSession?.cancel();window.speechSynthesis?.cancel();
+ micSession?.cancel();stopSpeech();
  const hint=document.getElementById('voiceHint'),player=document.getElementById('myAudio');
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){hint.textContent='Браузер не поддерживает запись здесь. Открой в Chrome или Edge, либо используй Win + H в поле ответа.';return}
  stopRecording(true);player.hidden=true;

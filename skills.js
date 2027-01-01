@@ -152,7 +152,10 @@ window.DuckLab=(()=>{
     <div id="roundResult" role="status"></div>
     <button class="dd-link" id="earlyExit">Закончить сейчас</button></section>`);
    const form=$('roundForm'),out=$('roundResult');
-   if(item.audio)$('hearRound').onclick=()=>say(item.audio);
+   if(item.audio){
+    const listen=$('hearRound');
+    listen.onclick=()=>say(item.audio,.88,1,listen);
+   }
    $('earlyExit').onclick=returnTo;
    function check(v,b){
     if(!v.trim()||!form.isConnected)return;
@@ -170,7 +173,7 @@ window.DuckLab=(()=>{
     if(saved){
      const rows=getErrors(),e=rows.find(x=>x.id===saved.id);e.done=true;saveErrors(rows);award('review:'+e.id)
     }else award('practice:'+item.id);
-    window.speechSynthesis?.cancel();
+    stopSpeech();
     ix++;
     draw();
     const heading=document.querySelector('.dd-round h2,.dd-end h2');
