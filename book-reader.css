@@ -1,0 +1,20 @@
+#ddBookDialog{width:min(900px,96vw);height:min(900px,94dvh);max-height:94dvh;padding:0;border:1px solid var(--line,#432a25);border-radius:16px;background:var(--card,#291714);color:var(--ink,#f4efe6);overflow:hidden}
+#ddBookDialog::backdrop{background:#100705cc}
+#ddBookDialog[open]{display:flex;flex-direction:column}
+#ddBookDialog .book-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line);flex:none}
+#ddBookDialog .book-toolbar button,#ddBookDialog select,#ddBookDialog input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+#ddBookDialog button{cursor:pointer}
+#ddBookDialog .book-title{flex:1;font-weight:700}
+#ddBookDialog .book-controls{padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;flex:none}
+#ddBookDialog .book-controls select{width:100%;min-width:0}
+#ddBookDialog .book-controls input{flex:1;min-width:120px}
+#ddBookDialog .book-scroll{overflow:auto;overscroll-behavior:contain;flex:1;padding:clamp(16px,4vw,40px);line-height:1.75;font-size:clamp(16px,2.1vw,20px)}
+#ddBookDialog .book-scroll p{margin:0 0 1em;color:inherit}
+#ddBookDialog .book-scroll h2{line-height:1.35;color:var(--yellow);margin:0 0 1em}
+#ddBookDialog .book-scroll img{max-width:100%;height:auto}
+#ddBookDialog .book-scroll a{color:var(--yellow)}
+#ddBookDialog .book-results{max-height:30%;overflow:auto;padding:0 12px;flex:none}
+#ddBookDialog .book-results button{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px}
+#ddBookDialog .book-footer{padding:10px 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+#ddBookDialog .book-footer button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+#ddBookDialog button:disabled{opacity:.45;cursor:default}

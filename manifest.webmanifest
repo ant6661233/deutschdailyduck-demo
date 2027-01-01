@@ -1,0 +1,11 @@
+{
+  "name": "deutschdailyduck — немецкий каждый день",
+  "short_name": "deutschdailyduck",
+  "description": "Ежедневные уроки немецкого: чтение, разговор, диктант и разбор ошибок",
+  "lang": "ru",
+  "start_url": "./DeutschDaily.html",
+  "display": "standalone",
+  "background_color": "#1b0b09",
+  "theme_color": "#1b0b09",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

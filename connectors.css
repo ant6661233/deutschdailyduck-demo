@@ -1,0 +1,9 @@
+.dd-connector-rules{margin-top:16px;border-top:1px solid var(--border,#65423f);padding-top:12px}
+.dd-connector-rule{margin:12px 0;padding:10px 12px;border-left:3px solid var(--pink,#e99cba);background:rgba(255,255,255,.035);border-radius:8px}
+.dd-connector-rule h4{margin:0 0 6px}
+.dd-connector-rule p{margin:6px 0}
+.dd-connector-task{margin:12px 0}
+.dd-connector-task .exercise-options{display:flex;flex-wrap:wrap;gap:7px}
+.dd-connector-task button{margin:3px 4px 3px 0}
+.dd-connector-answer{min-height:1.6em;padding:8px;border:1px dashed currentColor;border-radius:8px}
+.dd-connector-micro summary{cursor:pointer;font-weight:700}

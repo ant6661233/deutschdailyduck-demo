@@ -1,0 +1,197 @@
+:root{--accent:#f4a8cc;--soft:#ceb8b6;--dd-line:#53322f;--dd-bg:#301b19;--leaf:#9fdcb4;--textfont:AppInter,Arial,sans-serif}
+html{scroll-padding-top:14px}
+.shell .top{justify-content:space-between;gap:12px}
+.shell .top .brand{display:flex;align-items:center}
+.shell :is(p,textarea,input,select,.dd-muted,.dd-panel,.dd-chips,.dd-bubble,.dd-token,.dd-row small,.dd-courses small,.dd-modes small,.dd-scenes small,.skill,.dd-stats small,.wordSample,.dd-dialog summary,.dd-hint,.dd-words,.old-answer,.error-task h3,.error-rule p,.ruleRow p,#coach span,.home-menu small,.exercise-option,.de,.source,#letterArchive p,.dd-sentence,.dd-end p,.dd-mode,#voiceInfo,#ddWord p),#ddWord :is(input,p){font-family:var(--textfont)!important;letter-spacing:0}
+.shell p,.shell textarea,.shell .de,.dd-sentence,#ddWord p{line-height:1.55}
+.shell #modalContent p,.shell #modalContent .exercise-option{font-size:16px}
+.shell #modalContent :is(p,.de) b,.shell .dd-bubble *,.shell .skill *{font-family:inherit!important}
+.shell .dd-link,#ddWord .dd-link{background:none;color:var(--accent);border:0;font-size:12px;padding:8px 0;cursor:pointer}
+.shell :is(.dd-panel,.dd-profile-page) a{font-size:12px;color:var(--accent)}
+.shell button:focus-visible,.shell a:focus-visible,#ddWord button:focus-visible{outline:2px solid #ffc2de;outline-offset:3px}
+.dd-profile,#openMenu,.dd-flex,.dd-row,#coach,.dd-kicker,.dd-chips,.dd-modes button span,.dd-copy .primary{display:flex;align-items:center;gap:10px}
+.dd-profile{border:1px solid #704450;color:#ffd9e8;text-decoration:none;padding:9px 13px;border-radius:12px;font-size:11px}
+.dd-profile:hover,#openMenu:hover{background:#46232e}
+.profile-settings-heading{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dd-panel .profile-settings-heading h3{margin:0}
+.shell .profile-info{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--accent)}
+.shell .profile-info:hover{background:#46232e}
+.profile-info span{display:grid;place-items:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font:700 14px/1 var(--textfont)!important}
+#progressHelp{width:min(92vw,510px);max-height:85dvh;padding:clamp(18px,4vw,27px);border:1px solid #84515f;border-radius:18px;background:#311c19;color:var(--ink);box-shadow:0 15px 50px #10040580}
+#progressHelp::backdrop{background:#0d0304a8}
+#progressHelp :is(p,ol,li,strong){font-family:var(--textfont)!important;font-size:16px;line-height:1.55}
+#progressHelp ol{padding-left:23px;margin:14px 0}
+#progressHelp li+li{margin-top:9px}
+#progressHelp form{margin-top:18px}
+#ddMedal{color:#ffd579;font-size:20px}
+.dd-row{justify-content:space-between;flex-wrap:wrap}
+.dd-flex,.dd-chips{flex-wrap:wrap}
+#openMenu{display:none}
+#sectionPage #sections.page-nav{gap:2px}
+#sectionPage #sections.page-nav a{font-size:11px;white-space:nowrap;padding:9px}
+.shell #sectionPage{padding-top:16px}
+#homePanel .home-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+#homePanel .home-menu a{min-width:0;padding:16px;gap:4px}
+#homePanel .home-menu strong{font-size:14px;line-height:1.45}
+#homePanel .home-menu small{font-size:14px}
+#coach{background:#32201e;border:1px solid var(--dd-line);border-radius:16px;padding:10px 18px 10px 12px;width:100%;margin-top:-7px}
+#coach span{font-size:15px;flex:auto;line-height:1.4}
+#coach .dd-link{flex:none}
+#anotherTip{border:none;background:none;padding:0;display:grid;place-items:center}
+#anotherTip img{height:39px;width:46px;object-fit:contain;transition:transform .2s}
+#anotherTip:hover img{transform:rotate(-9deg)}
+.dd-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid #68404c;background:#331b22;min-height:220px;display:grid;align-items:center}
+.dd-cover{position:absolute;inset:0 0 0 auto;width:min(56%,440px);z-index:-1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#0001 9%,#0005 18%,#000a 26%,#000e 33%,#000 38%)}
+.dd-cover>svg{position:absolute;inset:auto 0 0;width:100%;overflow:visible}
+.dd-copy{padding:27px 30px;width:58%;min-width:0}
+.dd-hero{grid-template-columns:minmax(0,1fr);min-height:240px}
+#homePanel #pet>.sidehead>span:has(#points){white-space:nowrap;flex-shrink:0}
+.dd-kicker,.dd-lesson-note,#ddWord small{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;line-height:1.6}
+.dd-copy h1{font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.7px;margin:9px 0;color:#fff4ea;overflow-wrap:anywhere}
+.dd-copy p,.dd-muted,#sectionPage #modalContent .dd-muted{color:var(--soft);font-size:14px;line-height:1.5}
+.dd-copy p{margin:0 0 18px;font-size:16px}
+.dd-copy .primary{gap:16px;justify-content:center}
+.dd-heading{margin:26px 0 13px}
+.dd-heading h2,.dd-panel h3{margin:0;font-size:17px}
+.dd-modes,.dd-courses,.dd-scenes,.dd-stats,.dd-badges{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dd-modes button,.dd-courses button,.dd-scenes button,.dd-badges button{border:1px solid var(--dd-line);border-radius:16px;background:var(--card);color:var(--ink);padding:17px;text-align:left;transition:background .16s,border-color .16s;min-width:0}
+.dd-modes button:hover,.dd-courses button:hover,.dd-scenes button:hover,.dd-badges button[aria-pressed=true],.dd-courses button.selected{border-color:#b56d8a;background:#3d222a}
+.dd-modes button span{font-weight:600;font-size:12px;color:var(--accent)}
+.dd-modes button:nth-child(2) span,.dd-scenes button:nth-child(3n+2) .dd-kicker{color:#c6b5ff}
+.dd-modes button:nth-child(3) span,.dd-scenes button:nth-child(3n) .dd-kicker{color:#f5c382}
+.dd-modes b,.dd-scenes b{display:block;font-size:16px;margin:12px 0 5px}
+.dd-modes small,.dd-courses small,.dd-scenes small,.dd-stats small,.dd-badges small{font-size:13px;line-height:1.4;color:var(--soft);display:block}
+.dd-courses,.dd-scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dd-courses button{display:flex;align-items:center;gap:12px;padding:14px 15px;min-height:76px}
+.dd-courses button>span:nth-child(2){flex:1;overflow-wrap:anywhere;min-width:0}
+.dd-courses b{font-size:13px;line-height:1.4}
+.dd-courses small{margin-top:3px}
+.dd-courses button>svg{color:var(--accent);flex:none;width:17px}
+.dd-number{background:#4b2e2f;border-radius:11px;width:38px;height:38px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#ffc6da;flex:none}
+.dd-number.complete{background:#274639;color:var(--leaf)}
+.dd-scenes button{display:flex;flex-direction:column;align-items:flex-start;padding:21px}
+.dd-scenes .dd-kicker,.dd-dialog h2,.dd-round h2,.dd-modes b{overflow-wrap:anywhere;max-width:100%}
+.dd-scenes button span:last-child{padding-top:17px;margin-top:auto;font-size:12px;color:var(--accent)}
+.dd-scenes button small{font-size:15px}
+.dd-panel{padding:20px;border:1px solid var(--dd-line);border-radius:16px;background:var(--card);margin:14px 0}
+.dd-panel h3{margin:0 0 10px;line-height:1.45}
+.dd-panel .dd-row h3{margin:0}
+.dd-panel .outline,#ddWord .outline,.dd-chips .outline,.dd-learning-actions a{cursor:pointer;display:inline-block;text-decoration:none;font-size:12px;padding:11px 14px;border:1px solid #875565;border-radius:11px;background:transparent;color:var(--ink)}
+.dd-dialog,.dd-round{max-width:820px;margin-inline:auto}
+.dd-mode{margin-top:18px;border-top:1px solid var(--dd-line);padding:14px 0}
+.dd-chips{gap:7px;margin-top:12px}
+.dd-chips .outline{font:500 14px var(--textfont)!important;padding:9px 12px}
+.dd-bubble{width:fit-content;max-width:88%;padding:13px 17px;border-radius:17px 17px 17px 4px;margin:9px 0;font-size:17px;line-height:1.55;overflow-wrap:anywhere;background:#412728}
+.dd-bubble.user{background:#63364b;margin-left:auto;border-radius:17px 17px 4px 17px}
+.dd-bubble .dd-link{padding:5px 12px 5px 0}
+#sayText{margin:14px 0;resize:vertical;min-height:78px;font-size:16px}
+#lineHint summary{color:#ffc7dc;cursor:pointer}
+#roundForm{display:grid;gap:10px;margin:12px 0}
+#roundForm .pick{padding:14px 16px;text-align:left;font:600 16px var(--textfont)!important}
+#roundForm .pick:hover{background:#45232b}
+#roundForm .good,.dd-green{color:var(--leaf);border-color:#7cbd90}
+#roundForm .bad{color:#ffc3b5;border-color:#ce837c}
+#roundResult{margin:14px 0}
+#earlyExit{margin-left:10px}
+.dd-hint,.wordSample{background:#43282b;padding:12px 16px;border-left:3px solid #e8a4c5;border-radius:5px}
+.dd-round .track{margin:16px 0 24px}
+.dd-transcript{margin:14px 0}
+.dd-transcript summary{cursor:pointer;color:var(--accent)}
+.dd-reflection{margin:16px 0;border-top:1px solid var(--dd-line);padding:16px 0 0;overflow-wrap:anywhere}
+.dd-reflection p{margin:8px 0}
+.dd-reflection b{font:600 16px var(--textfont)!important}
+.dd-round h2,.dd-dialog h2{font-size:24px;line-height:1.4}
+.dd-end img{width:80px;height:75px;object-fit:contain}
+.dd-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}
+.dd-stats>div{background:var(--card);border:1px solid var(--dd-line);padding:16px;border-radius:15px}
+.dd-stats b,.dd-badges b{color:var(--accent);font-size:24px;display:block;margin:0 0 6px}
+.dd-panel .dd-stats>div{background:#3a2322}
+.dd-badges{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dd-badges button{text-align:center;padding:12px 5px}
+.dd-badges button:disabled{opacity:.55}
+.skill,.dd-progress-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 50px 70px;gap:12px;align-items:center;margin:15px 0;font-size:14px}
+.dd-progress-row{grid-template-columns:40px 1fr 80px}
+.track{height:8px;background:#57363c;overflow:hidden;border-radius:8px}
+.track i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.skill b,.skill small{text-align:right}
+.shell .skill button.dd-link{text-align:left;font-size:14px;line-height:1.35}
+.dd-chips:empty{display:none}
+.heat-controls{display:flex;gap:6px}
+.shell .heat-controls button{width:42px;height:36px;padding:0;border:1px solid #845565;border-radius:9px;background:#43292b}
+.shell .heat-controls button[aria-disabled=true]{opacity:.45;cursor:default}
+.heat-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.heat-month{min-width:0;padding:12px;border:1px solid var(--dd-line);border-radius:13px;background:#ffffff05}
+.heat-month h4{margin:0 0 10px;font:700 16px var(--textfont);color:var(--ink)}
+.heat-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(29px,auto));gap:3px}
+.heat-grid>span,.shell .heat-grid .heat{display:grid;place-items:center;min-width:0;font:600 13px var(--textfont)!important}
+.heat-grid>span{color:var(--soft)}
+.heat-grid .heat-inactive{color:#ad918f}
+.shell .heat-grid .heat{padding:0;border:1px solid transparent;border-radius:5px;color:#fff4ed}
+.shell .heat-grid :is(.h3,.h4){color:#2c1420}
+.shell .heat-grid :is(.heat[aria-current=date],.heat:hover){border-color:var(--accent)}
+.shell .heat-grid .heat:focus-visible{outline:2px solid #fff;outline-offset:0}
+.h0{background:#4a302e}.h1{background:#875065}.h2{background:#bc648f}.h3{background:#ed8cb7}.h4{background:#ffc9ea}
+@media(max-width:685px){
+ .heat-months{grid-template-columns:1fr}
+ .heat-grid{grid-template-rows:auto;grid-auto-rows:minmax(39px,auto);gap:5px}
+ .heat-grid>span,.shell .heat-grid .heat{font-size:14px!important}
+}
+.dd-muted i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 2px}
+.shell button.dd-token{font:inherit!important;letter-spacing:inherit;text-transform:none;padding:0;margin:0;border-radius:3px;min-height:0;color:inherit;background:none;border:0;text-decoration:underline dotted #efb1ce66;text-underline-offset:4px}
+.shell button.dd-token:hover{background:#75415a;color:white}
+#ddWord{width:min(410px,92vw);padding:22px 24px;color:var(--ink);background:#311c19;border:1px solid #84515f;border-radius:20px;box-shadow:0 15px 50px #10040580}
+#ddWord::backdrop{background:#0d0304a8;backdrop-filter:blur(3px)}
+#ddWord h2{margin:12px 0;font-size:23px;overflow-wrap:anywhere}
+#ddWord p{font-size:16px}
+@media(max-width:1030px){
+ #openMenu{display:flex;padding:7px 10px;font-size:13px;color:var(--ink);background:var(--card);border-radius:10px}
+ .section-bar{position:relative;margin:0 0 15px}
+ #sectionPage #sections.page-nav{display:none}
+ #sectionPage .unfold #sections.page-nav{display:grid;position:absolute;top:calc(100% - 6px);left:0;z-index:11;background:#321d1c;padding:9px;border:1px solid #885468;box-shadow:0 18px 50px #130305bb;border-radius:15px;grid-template-columns:1fr 1fr;max-width:100%}
+ #sectionPage #sections.page-nav a{padding:12px 10px;white-space:normal;line-height:1.4}
+ #homePanel .home-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dd-courses{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .dd-profile span{display:none}
+ .dd-profile{padding:8px}
+ .shell .top .brand{font-size:clamp(13px,3.8vw,19px)}
+ .shell .top .brand img.duck-mark{width:34px!important;height:32px!important}
+ .dd-copy{width:60%;padding:19px 0 19px 16px}
+ .dd-copy h1{font-size:21px;overflow-wrap:anywhere}
+ .dd-cover{width:55%}
+ .dd-hero{min-height:185px}
+ .dd-copy .primary{font-size:12px;padding:10px;gap:8px;max-width:100%}
+ .dd-copy .primary svg{flex:none;width:16px}
+ #sectionPage .error-intro{background-image:linear-gradient(0deg,#21100efa,#21100e99 65%,#21100e10),url("error-ducks-banner.png");min-height:235px}
+ .dd-modes{gap:6px}
+ .dd-modes button{padding:13px 9px;border-radius:13px}
+ .dd-modes b{font-size:11px;margin:8px 0 0}
+ .dd-modes small{display:none}
+ .dd-modes button span{font-size:10px;flex-direction:column;align-items:start;gap:7px}
+ .dd-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .dd-scenes{grid-template-columns:1fr}
+ .dd-badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dd-panel{padding:15px}
+ .skill{grid-template-columns:1fr 48px 66px;gap:5px}
+ .skill .track{grid-row:2;grid-column:1/-1}
+ #coach{display:grid;grid-template-columns:40px 1fr;gap:4px 10px}
+ #coach .dd-link{grid-column:2;justify-self:start}
+ #homePanel .home-menu a{padding:13px}
+ #homePanel .home-menu strong{font-size:12px;overflow-wrap:anywhere}
+ #homePanel .home-menu small{font-size:12px}
+ #homePanel .home-menu a>span{display:none}
+ .dd-courses button>small{font-size:10px}
+ .dd-courses b{font-size:12px}
+ .dd-courses .dd-number{width:29px;height:31px}
+ .dd-courses button{padding:12px;gap:9px}
+}
+@media(max-width:365px){
+ .dd-copy .primary svg{display:none}
+ .dd-copy .primary{font-size:11px}
+ .dd-copy h1{font-size:18px}
+ .dd-copy p{font-size:14px}
+ .dd-modes button{padding:12px 6px}
+ .dd-modes b{font-size:10px;overflow-wrap:anywhere}
+ #homePanel .home-menu{grid-template-columns:1fr}
+}

@@ -1,0 +1,46 @@
+body:not(.studying) main #b2Course,body:not(.studying) #b1PathPanel,body:not(.studying) .dd-learning-home,.sidebar [hidden]{display:none!important}
+#sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#sections button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px;color:var(--ink);cursor:pointer;font-size:16px}
+#sections small{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.55}
+#sections span,#lessonPoints,.source{color:#f2a4cc}
+#sections button:hover,#sections button[aria-expanded=true]{background:#43232d;border-color:#f2a4cc}
+#pet .pond{background:radial-gradient(ellipse at 50% 91%,#da93a2 0 16%,transparent 17%),linear-gradient(155deg,#ffe4d7,#f9c5d5);border-radius:18px;margin:14px 0;text-align:center;padding:8px}
+.pond img{height:142px;max-width:100%;filter:url(#hunger)}
+#pet progress{display:block;width:100%;height:9px;border:none;accent-color:#f2a4cc;margin:12px 0 18px;border-radius:20px;overflow:hidden}
+#pet progress::-webkit-progress-bar{background:#5b3641}
+#pet progress::-webkit-progress-value{background:#f2a4cc}
+.petButtons{display:flex;flex-wrap:wrap;gap:7px}
+#pet .petButtons button{flex:1;padding:12px 7px;font-size:12px;white-space:nowrap}
+#pet .petButtons button[data-unavailable=true]{opacity:1;background:#50323a;color:#ead6dc;border:1px solid #795360;transform:none}
+#pet .feed-effect-wrap{position:relative;isolation:isolate;flex:1;min-width:0}
+#pet .petButtons .feed-effect-wrap button{position:relative;z-index:2;width:100%;height:100%}
+#pet .feed-swarm{position:absolute;inset:0;pointer-events:none;z-index:1}
+#pet .feed-duck{position:absolute;left:50%;top:50%;width:21px;height:17px;opacity:0;transform:translate(-50%,-50%);pointer-events:none}
+#pet img.feed-duck,.duck-mark{object-fit:contain}
+#pet .feed-star{color:#f2a4cc;font-size:16px;line-height:17px;text-align:center}
+#pet .feed-effect-wrap.active .feed-duck,#pet .feed-effect-wrap button:not(:disabled):hover + .feed-swarm .feed-duck{animation:feed-duck-swim 2.8s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes feed-duck-swim{0%{opacity:0;transform:translate(-50%,-50%) translate(calc(var(--x)*.58),calc(var(--y)*.58)) rotate(var(--angle)) scale(.65)}20%,75%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--angle)) scale(1)}}
+@media(max-width:600px){#pet .feed-swarm{transform:scale(.62);transform-origin:center}#pet .feed-duck{width:17px;height:14px}}
+@media(prefers-reduced-motion:reduce){#pet .feed-duck{animation:none!important}}
+#pet details,#voiceHint,#lessonPoints{font-size:12px;line-height:1.65}
+#pet details{margin-top:12px;color:var(--muted)}
+#lessonPoints{margin-left:auto;white-space:nowrap;padding:0 10px}
+#b2Course .primary,#speed,#ruleLevel,#letterArchive,#myAudio{margin-top:14px;max-width:100%}
+#speed{width:100%}
+#pet summary,.ruleRow summary,#letterArchive summary{cursor:pointer}
+.ruleRow,.source,#letterArchive details{display:block;padding:15px 0;border-bottom:1px solid var(--line);line-height:1.65;overflow-wrap:anywhere}
+#modalContent .retryChoice{display:block;text-align:left;width:100%;font-size:15px;line-height:1.5;border:1px solid #825263;border-radius:14px;padding:12px 15px;margin-top:8px;color:var(--ink);background:transparent;cursor:pointer}
+#modalContent .retryChoice:hover{border-color:#f2a4cc}
+#modalContent .retryChoice[data-state=ok],#modalContent .rightChoice{border-color:#7ddc8a;background:#214332}
+#modalContent .retryChoice[data-state=bad],#modalContent .wrongChoice{border-color:#ff8c91;background:#512328}
+#modalContent .exercise-option[aria-pressed=true]{outline:2px solid #f2a4cc}
+@media(max-width:740px){#sections{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sections button{padding:14px 10px;font-size:14px}.layout main,.sidebar{min-width:0}#sections small{font-size:10px}.modal-top .eyebrow{overflow-wrap:anywhere}}
+
+
+.sidebar > button.outline{width:100%;margin-bottom:16px;padding:13px}
+#pet .pond{background:radial-gradient(ellipse 20% 5% at 50% 88%,#da93a2 0 94%,transparent 100%),linear-gradient(155deg,#ffe4d7,#f9c5d5)}
+
+.duck-mark:focus:not(:focus-visible){outline:none}
+.duck-mark:focus-visible{outline:2px solid #f2a4cc;outline-offset:3px;border-radius:50%}
+
+.duck-mark:focus{outline:none!important}.duck-mark:focus-visible{filter:drop-shadow(0 0 4px #f2a4cc)}

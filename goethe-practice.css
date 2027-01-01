@@ -1,0 +1,10 @@
+.dd-extra summary,.dd-words summary{cursor:pointer;font-weight:700;color:var(--yellow)}
+.dd-extra-body{margin-top:14px}
+.dd-match{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.dd-extra .dd-answer{display:block;margin:8px 0;max-width:100%}
+#ddGoetheDictionary{width:min(650px,94vw);max-height:88dvh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px}
+#ddGoetheDictionary::backdrop{background:#100705cc}
+.dd-dict-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dd-dict-search{width:100%}
+.dd-dict-results{margin-top:12px;overflow-wrap:anywhere}
+.dd-dict-results p{border-bottom:1px solid var(--line);padding-bottom:8px}

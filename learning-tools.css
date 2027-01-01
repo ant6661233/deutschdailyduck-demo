@@ -1,0 +1,13 @@
+.dd-learning-home{margin:16px 0}
+.dd-learning-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dd-gender{border-radius:5px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dd-der{color:#9edbff!important;background:#14374c!important;border:1px solid #477895!important}
+.dd-die{color:#ffc1df!important;background:#482439!important;border:1px solid #945474!important}
+.dd-das{color:#a7efba!important;background:#193d29!important;border:1px solid #4b855c!important}
+.dd-plural{color:#d8c2ff!important;background:#34234e!important;border:1px solid #76569d!important}
+#ddArticles button{padding:9px 16px;cursor:pointer}
+#ddArticles button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+#ddPlural,#ddRecall{display:block;width:100%;margin:10px 0}
+#ddRecall{min-height:75px}
+#ddRating[hidden]{display:none}
+@media(max-width:560px){.dd-learning-actions{display:grid;grid-template-columns:1fr}.dd-learning-actions button{width:100%}}

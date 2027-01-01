@@ -1,0 +1,5 @@
+.b1-path{margin:16px 0}
+.b1-path .progressline{margin:10px 0}
+.b1-path-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}
+.b1-path-buttons button{text-align:left}
+#b1Draft{min-height:90px;width:100%;margin:8px 0}
