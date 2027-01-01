@@ -27,7 +27,7 @@ for(const [id,title,description] of pages){
 }
 const pet=document.getElementById('pet');
 homeNav.before(pet);
-pet.querySelector('h3').textContent='Das Leben der Ente · Жизнь уточки';
+pet.querySelector('h3').textContent='Das Leben der Ente';
 menu.replaceChildren();
 const secondaryNav=menu;
 secondaryNav.className='page-nav';
