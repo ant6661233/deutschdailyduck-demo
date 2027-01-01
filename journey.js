@@ -38,6 +38,9 @@
   const title=row.i===0&&l==='A2'?'Заказ и оплата в кафе':row.u.topic===row.u.title?row.u.rule.split('. ')[0]:row.u.topic;
   const modes=[['bolt','5 минут','Блиц','5 заданий'],['talk','15 минут','Практика','15 заданий'],['book','30 минут','Полный урок','Текст, речь и письмо']];
   base.innerHTML=`<div class="dd-hero">
+   <svg class="dd-cover-wash" aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none">
+    <rect width="1" height="1" fill="#907de1" mask="url(#studyBackdrop)"/>
+   </svg>
    <svg class="dd-cover" aria-hidden="true" viewBox="0 0 2032 1080"><use href="#fullDuckArtwork"/></svg>
    <div class="dd-copy">
    <div class="dd-kicker">${l} &nbsp; / &nbsp; Урок ${row.i+1} из ${rows.length}</div><h1>${esc(row.name)}</h1>
