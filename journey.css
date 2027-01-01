@@ -101,6 +101,7 @@ html{scroll-padding-top:14px}
 .dd-reflection p{margin:8px 0}
 .dd-reflection b{font:600 16px var(--textfont)!important}
 .dd-round h2,.dd-dialog h2{font-size:24px;line-height:1.4}
+.dd-round h2[tabindex="-1"]:focus,.dd-end h2[tabindex="-1"]:focus{outline:none}
 .dd-end img{width:80px;height:75px;object-fit:contain}
 .dd-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}
 .dd-stats>div{background:var(--card);border:1px solid var(--dd-line);padding:16px;border-radius:15px}
